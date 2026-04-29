@@ -1,0 +1,93 @@
+{
+  "name": "libadd",
+  "displayName": "LibAdd",
+  "description": "Auto-add JARs to Java referenced libraries.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:libadd.addJarToLibraries",
+    "onCommand:libadd.removeJarFromLibraries",
+    "onCommand:libadd.syncLibraries"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "LibAdd",
+      "properties": {
+        "libadd.autoAddEnabled": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "When enabled, LibAdd keeps java.project.referencedLibraries in sync with libadd.autoAddGlobs + libadd.manualJars."
+        },
+        "libadd.autoAddGlobs": {
+          "type": "array",
+          "default": [
+            "**/*.jar"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "scope": "resource",
+          "description": "Glob patterns (relative to workspace folder) that are added to java.project.referencedLibraries when libadd.autoAddEnabled is true."
+        },
+        "libadd.manualJars": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "scope": "resource",
+          "description": "JAR paths (relative to workspace folder) added via right-click -> Add to Referenced Libraries."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "libadd.addJarToLibraries",
+        "title": "LibAdd: Add to Referenced Libraries"
+      },
+      {
+        "command": "libadd.removeJarFromLibraries",
+        "title": "LibAdd: Remove from Referenced Libraries"
+      },
+      {
+        "command": "libadd.syncLibraries",
+        "title": "LibAdd: Sync Libraries"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "libadd.addJarToLibraries",
+          "when": "resourceExtname == .jar",
+          "group": "navigation@100"
+        },
+        {
+          "command": "libadd.removeJarFromLibraries",
+          "when": "resourceExtname == .jar",
+          "group": "navigation@101"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.2",
+    "typescript": "^5.3.3"
+  }
+}
